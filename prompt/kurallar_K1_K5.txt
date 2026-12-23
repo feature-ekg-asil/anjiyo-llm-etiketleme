@@ -1,0 +1,49 @@
+[v5 — YENİ] K1. Plak veya darlıktan HİÇ bahsedilmiyorsa, aşağıdaki
+  anatomik/akım tarifleri TEK BAŞINA damarı "tutulu" yapmaz (damar
+  etiket_2'ye GİRMEZ, temiz sayılır):
+    İM, ektazik (+ "özellik yok"), kısa, greft ostium fizyolojisinde,
+    tortüöz, yavaş akım, rudimenter, non-dominant, ince,
+    ileri derecede gelişmiş.
+  (Not: bu liste v4'ün "sadece anatomik tarif" kuralının somutlaştırılmış
+  hali — yeni bir kısıtlama değil, hangi kelimelerin "sadece anatomik"
+  sayıldığını netleştiriyor. Kaynak: uzman onayı, bkz.
+  yol1/sonuclar/cokmodel_gpt/uzmana_sorulacaklar.md S1/S2/S7/S8 ve
+  9_ortak_hata_analizi.md.)
+
+[v5 — DEĞİŞTİ] K2. Yüzdesi verilmemiş "subtotal" → "%99 KAH" (v4'te
+  "%95 KAH" idi). "İleri derecede darlık" ile AYNI değeri alır. Bu
+  değer SUBTOTAL_PCT olarak kural motorunda (yol3_kural/kurallar.py)
+  ve yönergede TEK YERDEN ayarlanabilir tutulmalı — uzman görüşü
+  değişebilir.
+
+[v5 — YENİ, netleştirme] K3. Yan dal → ana damar eşleme tablosu (yan
+  dalda %50+ darlık → o ana damarda etiket_1=2, ana damar adı
+  etiket_2'ye yazılır, yan dal adı ASLA yazılmaz):
+    D1, D2, D3, diagonal dallar         → LAD
+    OM, OM1, OM2, OM3                   → CX
+    RPL, RPD                            → RCA
+    CX-PL, CX-PD                        → CX
+  (Kaynak veride bu yan dallar zaten ait oldukları ana damarın
+  sütununda yazılıyor — LAD sütununda D1/D2, CX sütununda OM/CX-PL/
+  CX-PD, RCA sütununda RPL/RPD gibi. Ayrı bir sütuna yanlış yazılmışsa
+  yine de bu tabloya göre ana damara atanır.)
+
+[v5 — YENİ] K4. Greft/bypass kuralı İKİ YÖNLÜ: SADECE bypass (greft)
+  geçirmiş hastalarda geçerlidir (yani raporda GREFT/LİMA/AO-/safen
+  kelimesi geçtiğinde). Bir damar sahası ANCAK hem NATİV damar hem onu
+  besleyen GREFT tıkalıysa gerçekten tıkalı (yani %100) sayılır;
+  ikisinden BİRİ açıksa (nativ açık VEYA greft açık/doluyor), o saha
+  kanlanıyor demektir — bu tıkanıklık darlık yüzdesi hesabına GİRMEZ
+  (damar yine de etiket_2'de KALIR, çünkü bulgu var). Bypass'ı OLMAYAN
+  bir hastada (raporda greft kelimesi hiç geçmiyorsa) tıkalı damar
+  DOĞRUDAN tıkalıdır (%100), bu iki-yönlü ayrım uygulanmaz (zaten
+  greft/karşılaştırma yapılacak bir greft yoktur).
+  Pratik okuma: "...total tıkalı, distali GREFT'ten doluyor" → greft
+  AÇIK (doluyor) → nativ tıkanıklık hesaba GİRMEZ (v4'teki gibi).
+  "...total tıkalı, GREFT DE tıkalı/oklüde" (veya greftin kendisi de
+  tıkalı olarak tarif edilmişse) → HER İKİSİ de tıkalı → %100 SAYILIR
+  (etiket_3 hesabına girer).
+
+[v5 — değişmedi] K5. Kollateral/retrograd dolum damarı AÇIK YAPMAZ →
+  %100 sayılmaya devam eder (greft ile KARIŞTIRILMAMALI).
+

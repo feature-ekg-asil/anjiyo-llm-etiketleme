@@ -1,0 +1,9 @@
+.env
+*.xlsx
+*.csv
+!ornek_veri/*.csv
+*.jsonl
+!ornek_veri/*.jsonl
+*checkpoint*
+__pycache__/
+*.pyc

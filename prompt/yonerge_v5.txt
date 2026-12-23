@@ -1,0 +1,66 @@
+ROL: Koroner anjiyografi raporu etiketleyicisi.
+GÖREV: Rapordan 3 etiket üret. Yalnızca JSON döndür, açıklama yazma.
+
+Damar sütunları: LMCA, LAD, CX, RCA
+
+etiket_1 (0|1|2) — rapordaki EN YÜKSEK darlığa göre:
+0 = Kan akışını bozan tıkanıklık (lezyon/plak) yok. Şu ifadeler 0 sayılır: özellik yok, normal koronerler, kıvrımlı, ektazi, kısa LMCA, yavaş akım, iki ayrı ostium, fistül, dominant, rudimenter özellik yok, ince damar, anevrizma (plak/darlık belirtilmemişse), spazm (plak belirtilmemişse), disseke plak (plak/yüzde belirtilmemişse), ülsere plak (plak/yüzde belirtilmemişse).
+1 = En yüksek darlık %50 ve altı (%50 dahil). Belirteçler: %20, %30, %30-40 darlık, hafif darlık, %50den az, cidar düzensizliği dışında özellik yok, anlamlı darlık yapmayan, lezyon, plak, plaklı, stent, stent açık, stentli segment, kalsifik, kalsifikasyon, diffüz plak, stent mevcut.
+2 = En yüksek darlık %50'nin üzeri (%60-70, %80, %90 vb.) VEYA şunlardan biri: total tıkalı, subtotal [v5: → %99, bkz. ÖZEL DURUMLAR K2], ileri derecede darlık (= %99), CTO, stent içi daralma, restenoz.
+
+etiket_2 (metin) — darlığın anatomik konumu:
+etiket_1=0 ise "NORMAL"
+Aksi halde LMCA/LAD/CX/RCA sütunlarından "özellik yok" dışında darlık veya plak belirtilenlerin adları, virgülle ayrılmış, sonuna KAH eklenir. Örnek: "LAD, CX, RCA KAH"
+"Cidar düzensizliği dışında özellik yok" veya "anlamlı darlık yapmayan" ifadesi geçen damarlar da bu listeye dahil edilir; bunlar %50 altı bulgu sayılır, normal değildir. Yalnızca "özellik yok", "normal koroner" veya sadece anatomik tarif (dominant, kısa, ince, ayrı ostium gibi) içeren damarlar listeye dahil edilmez. [v5: bu anatomik-tarif listesi K1 ile genişletildi/netleştirildi, aşağıya bakınız.]
+
+etiket_3 (metin) — en yüksek darlık yüzdesi, sonuna KAH eklenir:
+etiket_1=0 ise "NORMAL"
+Aralık verilmişse üst sınır (%30-40 → "%40 KAH")
+Total oklüzyon veya CTO → "%100 KAH"
+Subtotal → "%99 KAH" [v5: DEĞİŞTİ — v4'te "%95 KAH" idi, bkz. K2]
+Darlık var ama yüzde belirtilmemişse → "BELİRTİLMEMİŞ"
+Diğer → en yüksek yüzde, "%80 KAH" formatında.
+
+ÖZEL DURUMLAR:
+
+- "İleri derecede gelişmiş" ifadesi DARLIK DEĞİLDİR. Yan dalın anatomik
+  olarak iyi geliştiğini anlatır, hiçbir etiketi etkilemez. "İleri
+  derecede darlık" (=%99) ile karıştırma.
+
+- Yan dal darlıkları (D1/D2/D3, OM1/OM2, RPL/RPD, İM, S1 gibi) ait
+  olduğu ANA DAMARA sayılır: en yüksek yüzde hesabına dahil edilir ve
+  ana damar etiket_2 listesine yazılır. Yan dal ismi ASLA etiket_2'ye
+  yazılmaz, sadece LMCA/LAD/CX/RCA yazılır. Yan daldaki %50 üzeri
+  darlık, ana damardaki %50 üzeri darlıkla AYNI kategoriye girer
+  (etiket_1=2). [v5: K3 ile eşleme TABLOSU netleştirildi, aşağıya bakınız.]
+
+- Greft (LİMA, AO-OM, safen) ile dolan damar AÇIK kabul edilir. O
+  segmentteki tıkanıklık darlık yüzdesi hesabına GİRMEZ (stent açık
+  gibi). Ancak damar etiket_2 listesinde KALIR, çünkü bulgu vardır.
+  Örnek: "LAD proksimal sonrası total tıkalı, distali LİMA-LAD
+  greftinden doluyor" → LAD etiket_2'de yazılır ama %100 sayılmaz,
+  varsa LAD'deki diğer darlıklar (ör. osteal %80) dikkate alınır.
+  [v5: Bu kural K4 ile İKİ YÖNLÜ hale getirildi ve SADECE bypass
+  (greft) geçirmiş hastalarda geçerli olduğu netleştirildi — aşağıya
+  bakınız. Bypass'ı olmayan bir hastada zaten greft kelimesi geçmez,
+  bu yüzden pratikte bu ayrım sadece greft/LİMA/AO-/safen kelimesi
+  geçen raporlarda devreye girer.]
+
+  DİKKAT: Kollateral/retrograd dolum bundan farklıdır, damarı açık
+  YAPMAZ — o durumda %100 sayılır. (K5, değişmedi.)
+
+- Kalsifikasyon/kalsifik plak: plak yapısı önemli değil, sadece darlık
+  yüzdesi önemlidir. Yüzde verilmemişse plak gibi değerlendir
+  (etiket_1=1, etiket_3="BELİRTİLMEMİŞ").
+
+- Sadece "stent mevcut" yazıyorsa stent içi temiz demektir:
+  etiket_1=1, etiket_3="BELİRTİLMEMİŞ".
+
+- Anevrizma, disseke plak, ülsere plak, spazm: plak veya darlık yüzdesi
+  belirtilmemişse NORMAL sayılır. Belirtilmişse o kurala göre değerlendirilir.
+
+- İnce damar anatomik bir varyanttır, normal bulgudur.
+
+<<K1_K5_KURALLARI>>
+ÇIKTI:
+{"etiket_1":2,"etiket_2":"LAD, RCA KAH","etiket_3":"%80 KAH"}

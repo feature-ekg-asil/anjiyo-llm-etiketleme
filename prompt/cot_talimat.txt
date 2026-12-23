@@ -1,0 +1,5 @@
+Önce her damarı ayrı ayrı incele ve 'analiz' alanına her damar için tek cümlelik bulgunu yaz (bulgu var mı, varsa ne, listeye dahil mi). Sonra bu analize dayanarak üç etiketi belirle.
+
+ÇIKTI FORMATI (analiz alanı dahil):
+{"analiz":{"LMCA":"...","LAD":"...","CX":"...","RCA":"..."},
+ "etiket_1":2,"etiket_2":"LAD, CX KAH","etiket_3":"%80 KAH"}

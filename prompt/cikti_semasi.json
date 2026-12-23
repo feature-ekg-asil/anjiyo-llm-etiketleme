@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Koroner anjiyografi raporu etiketleri (model çıktısı)",
+  "type": "object",
+  "required": ["etiket_1", "etiket_2", "etiket_3"],
+  "properties": {
+    "analiz": {
+      "type": "object",
+      "description": "Düşünce zinciri: her ana damar için tek cümlelik bulgu. Puanlamada kullanılmaz.",
+      "properties": {
+        "LMCA": {"type": "string"}, "LAD": {"type": "string"},
+        "CX": {"type": "string"}, "RCA": {"type": "string"}
+      }
+    },
+    "etiket_1": {
+      "type": "integer", "enum": [0, 1, 2],
+      "description": "0 = darlık/plak yok; 1 = en yüksek darlık <= %50; 2 = en yüksek darlık > %50 veya total/subtotal/CTO/stent içi darlık"
+    },
+    "etiket_2": {
+      "type": "string",
+      "description": "etiket_1=0 ise \"NORMAL\"; aksi halde tutulan ana damarlar LMCA, LAD, CX, RCA sırasıyla, virgülle ayrılmış, sonunda \" KAH\". Örnek: \"LAD, CX, RCA KAH\""
+    },
+    "etiket_3": {
+      "type": "string",
+      "description": "etiket_1=0 ise \"NORMAL\"; en yüksek darlık yüzdesi \"%80 KAH\" biçiminde; total/CTO \"%100 KAH\"; subtotal/ileri derecede darlık \"%99 KAH\"; yüzde verilmemişse \"BELİRTİLMEMİŞ\""
+    }
+  },
+  "examples": [
+    {"analiz": {"LMCA": "Özellik yok.", "LAD": "Proksimalde %80 darlık, listeye dahil.", "CX": "Özellik yok.", "RCA": "%40 darlık, listeye dahil."},
+     "etiket_1": 2, "etiket_2": "LAD, RCA KAH", "etiket_3": "%80 KAH"}
+  ]
+}
