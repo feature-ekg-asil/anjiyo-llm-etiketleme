@@ -66,8 +66,7 @@ OpenRouter: sağlayıcı sabit, `allow_fallbacks=false`, `data_collection=deny`,
 Sıcaklık 0'ı reddeden modellerde istek varsayılan sıcaklıkla tekrarlanır. Ayrıştırılamayan JSON için rapor yeniden
 gönderilmeden en fazla 3 düzeltme turu yapılır.
 
-**Veri paylaşımı kısıtı.** Hasta raporları etik ve KVKK nedeniyle paylaşılamaz. `ornek_veri/` altındaki raporlar
-yalnızca biçimi göstermek için sıfırdan yazılmış kurgusal metinlerdir.
+**Veri paylaşımı kısıtı.** Hasta raporları etik ve KVKK nedeniyle paylaşılamaz. `ornek_veri/` altındaki raporlar hakkında: Örnek raporlar kurgusaldır; gerçek hastalara çok yakın olacak şekilde, uzman hekim gözetiminde oluşturulmuştur. İsim, tarih ve kurum bilgisi içermez.
 
 ## English
 
@@ -89,6 +88,7 @@ analysis scripts run on the bundled sample output without API access.
 12 chain-of-thought examples used in the study, so results are not exactly reproducible with this code alone.
 
 **Data sharing.** Patient reports cannot be shared due to ethics approval and the Turkish data protection law (KVKK).
+The sample reports are fictional; they were created under the supervision of a physician to closely resemble real cases. They contain no names, dates or institution information.
 
 ## Lisans / License
 
